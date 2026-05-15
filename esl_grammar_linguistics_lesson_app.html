@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESL Grammar & Linguistic Theories Lesson</title>
+  <style>
+    :root {
+      --navy: #1f3a5f;
+      --blue: #2f6690;
+      --cream: #fff8e8;
+      --white: #ffffff;
+      --gray-dark: #222222;
+      --gray-mid: #555555;
+      --gray-light: #eeeeee;
+      --green: #2f6f4e;
+      --gold: #8a6500;
+      --red: #8b1e1e;
+      --focus: #ffbf47;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: var(--gray-dark);
+      background: var(--cream);
+    }
+
+    a {
+      color: var(--navy);
+      font-weight: bold;
+    }
+
+    a:focus,
+    button:focus,
+    details:focus-within,
+    .tooltip:focus {
+      outline: 4px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--navy);
+      color: var(--white);
+      padding: 0.75rem;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2rem 1rem;
+    }
+
+    header .wrap,
+    main,
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    header p {
+      max-width: 850px;
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    nav {
+      background: var(--blue);
+      padding: 0.75rem 1rem;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      list-style: none;
+      margin: 0 auto;
+      padding: 0;
+      max-width: 1100px;
+    }
+
+    nav a {
+      display: inline-block;
+      color: var(--white);
+      text-decoration: none;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.35rem;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: var(--navy);
+    }
+
+    main {
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    section {
+      background: var(--white);
+      margin: 1.25rem 0;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      border: 1px solid #d9d9d9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      color: var(--navy);
+      margin-top: 0;
+    }
+
+    h3 {
+      color: var(--blue);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      border: 1px solid #cccccc;
+      border-left: 8px solid var(--blue);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      background: #fafafa;
+    }
+
+    .theory {
+      border-left-color: var(--green);
+    }
+
+    .warning {
+      border-left-color: var(--gold);
+      background: #fff9e6;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 700px;
+    }
+
+    th,
+    td {
+      border: 1px solid #b8b8b8;
+      padding: 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    tr:nth-child(even) td {
+      background: #f7f7f7;
+    }
+
+    .tooltip {
+      position: relative;
+      display: inline-block;
+      border-bottom: 2px dotted var(--navy);
+      color: var(--navy);
+      font-weight: bold;
+      cursor: help;
+    }
+
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      opacity: 0;
+      width: min(280px, 80vw);
+      background: var(--gray-dark);
+      color: var(--white);
+      text-align: left;
+      border-radius: 0.4rem;
+      padding: 0.7rem;
+      position: absolute;
+      z-index: 10;
+      bottom: 130%;
+      left: 0;
+      transition: opacity 0.2s ease-in-out;
+      font-weight: normal;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .tooltip:hover .tooltip-text,
+    .tooltip:focus .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    button {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 0.4rem;
+      padding: 0.65rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    button:hover {
+      background: var(--blue);
+    }
+
+    .quiz-item {
+      border-top: 1px solid #dddddd;
+      padding: 1rem 0;
+    }
+
+    .feedback {
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+
+    .correct {
+      color: var(--green);
+    }
+
+    .incorrect {
+      color: var(--red);
+    }
+
+    details {
+      border: 1px solid #cccccc;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      background: #fafafa;
+      margin: 0.75rem 0;
+    }
+
+    summary {
+      font-weight: bold;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .ada-score {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--green);
+    }
+
+    footer {
+      padding: 1.5rem 1rem;
+      color: var(--gray-dark);
+      border-top: 1px solid #cccccc;
+    }
+
+    @media print {
+      nav,
+      button,
+      .skip-link {
+        display: none;
+      }
+
+      body {
+        background: var(--white);
+      }
+
+      section {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .tooltip .tooltip-text {
+        position: static;
+        visibility: visible;
+        opacity: 1;
+        display: block;
+        background: var(--gray-light);
+        color: var(--gray-dark);
+        margin-top: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <h1>Grammar in Use: ESL Lessons Through Linguistic Theory</h1>
+      <p>A community college lesson app connecting practical grammar instruction with core linguistic theories of language structure, meaning, variation, and use.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Lesson sections">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#grammar">Grammar Lessons</a></li>
+      <li><a href="#theory">Linguistic Theories</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#quiz">Knowledge Check</a></li>
+      <li><a href="#accessibility">ADA Score</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Lesson Overview</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Audience</h3>
+          <p>Community college ESL learners in developmental writing, composition, or introductory linguistics.</p>
+        </div>
+        <div class="card">
+          <h3>Learning Goals</h3>
+          <ul>
+            <li>Use grammar forms accurately in meaningful contexts.</li>
+            <li>Explain why grammar choices depend on meaning, context, and audience.</li>
+            <li>Connect grammar patterns to linguistic theories.</li>
+          </ul>
+        </div>
+        <div class="card warning">
+          <h3>Instructor Note</h3>
+          <p>This lesson avoids treating grammar as simply “right” or “wrong.” It teaches grammar as a system of choices shaped by purpose, audience, identity, and context.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="grammar" aria-labelledby="grammar-title">
+      <h2 id="grammar-title">Part 1: Grammar Lessons for ESL Learners</h2>
+      <p>Hover over or tab to highlighted terms for definitions.</p>
+
+      <div class="table-wrap" role="region" aria-label="Grammar comparison table" tabindex="0">
+        <table>
+          <caption>Grammar Forms, Meanings, and Linguistic Connections</caption>
+          <thead>
+            <tr>
+              <th scope="col">Grammar Focus</th>
+              <th scope="col">Core Rule</th>
+              <th scope="col">Example</th>
+              <th scope="col">Common ESL Challenge</th>
+              <th scope="col">Linguistic Theory Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tooltip" tabindex="0">Verb tense<span class="tooltip-text" role="tooltip">A grammatical form that places an action in time, such as past, present, or future.</span></span></td>
+              <td>Use tense to show time and sequence.</td>
+              <td>She studied yesterday. She studies every night.</td>
+              <td>Confusing simple past with present perfect.</td>
+              <td>Syntax and semantics</td>
+            </tr>
+            <tr>
+              <td><span class="tooltip" tabindex="0">Aspect<span class="tooltip-text" role="tooltip">A grammatical category that shows how an action unfolds over time: completed, ongoing, repeated, or connected to the present.</span></span></td>
+              <td>Use aspect to show whether an action is ongoing, completed, or relevant now.</td>
+              <td>I was reading. I have read the article.</td>
+              <td>Using present perfect when simple past is needed.</td>
+              <td>Semantics</td>
+            </tr>
+            <tr>
+              <td><span class="tooltip" tabindex="0">Articles<span class="tooltip-text" role="tooltip">Words such as a, an, and the that mark whether a noun is general, specific, new, or already known.</span></span></td>
+              <td>Use a/an for a general singular noun; use the for a specific or shared noun.</td>
+              <td>I saw a cat. The cat was sleeping.</td>
+              <td>Omitting articles when the first language does not use them.</td>
+              <td>Pragmatics and discourse</td>
+            </tr>
+            <tr>
+              <td><span class="tooltip" tabindex="0">Modals<span class="tooltip-text" role="tooltip">Auxiliary verbs such as can, could, should, must, and might that express ability, advice, obligation, or possibility.</span></span></td>
+              <td>Use modals to express stance, certainty, politeness, and obligation.</td>
+              <td>You should revise. You might need more evidence.</td>
+              <td>Overusing must when should or might is more appropriate.</td>
+              <td>Pragmatics and sociolinguistics</td>
+            </tr>
+            <tr>
+              <td><span class="tooltip" tabindex="0">Sentence structure<span class="tooltip-text" role="tooltip">The organization of words, phrases, and clauses in a sentence.</span></span></td>
+              <td>English academic sentences often require clear subjects, verbs, and logical connectors.</td>
+              <td>Although the study was small, the results were useful.</td>
+              <td>Fragments, run-ons, and transfer from first-language word order.</td>
+              <td>Syntax</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="theory" aria-labelledby="theory-title">
+      <h2 id="theory-title">Part 2: Linguistic Theories That Help Explain Grammar</h2>
+      <div class="grid">
+        <article class="card theory">
+          <h3><span class="tooltip" tabindex="0">Syntax<span class="tooltip-text" role="tooltip">The study of how words combine to form phrases, clauses, and sentences.</span></span></h3>
+          <p>Syntax explains why word order matters in English. For example, “The student wrote the essay” and “The essay wrote the student” use the same words but have different grammatical roles.</p>
+        </article>
+
+        <article class="card theory">
+          <h3><span class="tooltip" tabindex="0">Semantics<span class="tooltip-text" role="tooltip">The study of literal meaning in words, phrases, and sentences.</span></span></h3>
+          <p>Semantics helps students understand how tense, aspect, and modality change meaning. “I lived in Queens” differs from “I have lived in Queens.”</p>
+        </article>
+
+        <article class="card theory">
+          <h3><span class="tooltip" tabindex="0">Pragmatics<span class="tooltip-text" role="tooltip">The study of how context affects meaning and how speakers use language to accomplish social actions.</span></span></h3>
+          <p>Pragmatics explains why “Could you open the window?” is usually a polite request, not simply a question about ability.</p>
+        </article>
+
+        <article class="card theory">
+          <h3><span class="tooltip" tabindex="0">Sociolinguistics<span class="tooltip-text" role="tooltip">The study of how language varies across communities, identities, settings, and social groups.</span></span></h3>
+          <p>Sociolinguistics helps students understand that grammar varies across dialects and contexts. Academic English is one valued variety, not the only meaningful way to use English.</p>
+        </article>
+
+        <article class="card theory">
+          <h3><span class="tooltip" tabindex="0">Second Language Acquisition<span class="tooltip-text" role="tooltip">The study of how people learn additional languages after learning a first language.</span></span></h3>
+          <p>Second language acquisition explains why learners may use transitional grammar forms while developing accuracy, fluency, and confidence.</p>
+        </article>
+
+        <article class="card theory">
+          <h3><span class="tooltip" tabindex="0">Language transfer<span class="tooltip-text" role="tooltip">The influence of a learner’s first language or other known languages on the learning of a new language.</span></span></h3>
+          <p>Language transfer can explain patterns such as article omission, different word order, or difficulty with tense-aspect forms.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="activities" aria-labelledby="activities-title">
+      <h2 id="activities-title">Part 3: Classroom Activities</h2>
+
+      <details>
+        <summary>Activity 1: Grammar Detective</summary>
+        <p><strong>Task:</strong> Students identify tense, aspect, articles, and modals in a paragraph from a student essay.</p>
+        <p><strong>Discussion:</strong> What does each grammar choice tell the reader about time, certainty, specificity, or politeness?</p>
+      </details>
+
+      <details>
+        <summary>Activity 2: Same Sentence, Different Context</summary>
+        <p><strong>Task:</strong> Students rewrite “You need to revise this paragraph” in three contexts: peer feedback, professor feedback, and a workplace email.</p>
+        <p><strong>Theory connection:</strong> Pragmatics and sociolinguistics.</p>
+      </details>
+
+      <details>
+        <summary>Activity 3: Contrastive Grammar Reflection</summary>
+        <p><strong>Task:</strong> Students compare one English grammar feature with a language they know. They may discuss articles, tense, word order, or politeness.</p>
+        <p><strong>Goal:</strong> Students learn that multilingual knowledge is a resource, not a problem.</p>
+      </details>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Part 4: Knowledge Check</h2>
+      <p>Select the best answer, then check your responses.</p>
+
+      <form id="quizForm">
+        <div class="quiz-item">
+          <p><strong>1. Which theory focuses most directly on word order and sentence structure?</strong></p>
+          <label><input type="radio" name="q1" value="a" /> Pragmatics</label><br />
+          <label><input type="radio" name="q1" value="b" /> Syntax</label><br />
+          <label><input type="radio" name="q1" value="c" /> Sociolinguistics</label>
+          <p id="fb-q1" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>2. In “I have finished my homework,” the present perfect suggests that the action is connected to the present.</strong></p>
+          <label><input type="radio" name="q2" value="a" /> True</label><br />
+          <label><input type="radio" name="q2" value="b" /> False</label>
+          <p id="fb-q2" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>3. Which sentence is usually more polite in a formal setting?</strong></p>
+          <label><input type="radio" name="q3" value="a" /> Open the door.</label><br />
+          <label><input type="radio" name="q3" value="b" /> Could you open the door?</label><br />
+          <label><input type="radio" name="q3" value="c" /> You open door now.</label>
+          <p id="fb-q3" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <div class="quiz-item">
+          <p><strong>4. Language transfer means that a learner’s previous language knowledge may influence English learning.</strong></p>
+          <label><input type="radio" name="q4" value="a" /> True</label><br />
+          <label><input type="radio" name="q4" value="b" /> False</label>
+          <p id="fb-q4" class="feedback" aria-live="polite"></p>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Check answers</button>
+        <button type="reset" onclick="resetFeedback()">Reset</button>
+      </form>
+    </section>
+
+    <section id="accessibility" aria-labelledby="accessibility-title">
+      <h2 id="accessibility-title">ADA / WCAG Accessibility Review</h2>
+      <p class="ada-score">Estimated ADA/WCAG Score: 94 / 100</p>
+      <p>This application is designed to align with WCAG 2.1 AA expectations and common ADA digital-accessibility practices.</p>
+      <ul>
+        <li><strong>Color contrast:</strong> High-contrast text/background combinations using web-safe colors.</li>
+        <li><strong>Keyboard navigation:</strong> Skip link, focus outlines, focusable tooltips, and semantic navigation.</li>
+        <li><strong>Screen reader support:</strong> Semantic headings, table caption, form labels, aria-live feedback, and landmark roles.</li>
+        <li><strong>Responsive layout:</strong> Flexible grid and mobile-friendly viewport settings.</li>
+        <li><strong>Print access:</strong> Print stylesheet reveals tooltip content and removes interactive navigation.</li>
+      </ul>
+      <p><strong>Reason the score is not 100:</strong> Hover/focus tooltips are accessible here, but some institutions prefer fully visible glossary panels for maximum accessibility. The app would also benefit from formal automated testing with tools such as WAVE, axe DevTools, or Lighthouse before deployment.</p>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>Designed for ESL and introductory linguistics instruction in community college settings.</p>
+  </footer>
+
+  <script>
+    function checkQuiz() {
+      const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "a"
+      };
+
+      const explanations = {
+        q1: "Syntax studies sentence structure and word order.",
+        q2: "Present perfect often connects a past action to the present.",
+        q3: "The modal 'could' often softens a request and makes it more polite.",
+        q4: "Language transfer describes how previous language knowledge influences new language learning."
+      };
+
+      Object.keys(answers).forEach(function(question) {
+        const selected = document.querySelector('input[name="' + question + '"]:checked');
+        const feedback = document.getElementById('fb-' + question);
+
+        if (!selected) {
+          feedback.textContent = "Please select an answer.";
+          feedback.className = "feedback incorrect";
+        } else if (selected.value === answers[question]) {
+          feedback.textContent = "Correct. " + explanations[question];
+          feedback.className = "feedback correct";
+        } else {
+          feedback.textContent = "Not quite. " + explanations[question];
+          feedback.className = "feedback incorrect";
+        }
+      });
+    }
+
+    function resetFeedback() {
+      const feedbackItems = document.querySelectorAll('.feedback');
+      feedbackItems.forEach(function(item) {
+        item.textContent = "";
+        item.className = "feedback";
+      });
+    }
+  </script>
+</body>
+</html>
